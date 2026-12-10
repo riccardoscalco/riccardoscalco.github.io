@@ -57,11 +57,11 @@
 					Switch space quarters iteratively
 				</h1>
 				<section>
-					<h2>Motivations of a glsl experiment</h2>
+					<h2>Motivation for a GLSL experiment</h2>
 					<p>
-						I asked myself how to randomly sort the tessellation of a glsl
+						I asked myself how to randomly sort the tessellation of a GLSL
 						shader. Thinking about that problem, I ran into a slightly different
-						problem: the challenge was to subdivide the canvas in quarters and
+						problem: the challenge was to subdivide the canvas into quarters and
 						then switch the top-left quarter with the bottom-right, and the
 						top-right quarter with the bottom-left.
 						<small>
@@ -73,7 +73,7 @@
 						</small>
 					</p>
 					<p>
-						The solution was pretty easy: mapping each point <code>q</code> to
+						The solution was pretty easy: map each point <code>q</code> to
 						<code>mod((q - (.5, .5), 1)</code>.
 						<small>
 							The <code>mod</code> function computes the value of one parameter
@@ -85,7 +85,7 @@
 					</p>
 					<p>
 						We can go further and repeat the same procedure for each quarter.
-						For example, take the (new) top-left quarter, subdivide it in
+						For example, take the (new) top-left quarter, subdivide it into
 						quarters (each is 1/16 of the whole area) and switch the top-left
 						with the bottom-right and the top-right with the bottom-left. Do
 						that for each of the four 1/4-quarters.
@@ -93,7 +93,7 @@
 					<p>
 						Then repeat the procedure for each of the 1/16-quarters, then for
 						each of the 1/32-quarters and so on... Of course, the iteration can
-						be infinite but, at a certain point, we start to move around pixels.
+						be infinite but, at a certain point, we start moving individual pixels around.
 					</p>
 					<figure>
 						<div class="grid-of-images">
@@ -130,8 +130,8 @@
 						<figcaption>
 							The image above shows the first seven iterations from
 							<code>N = 0</code> to <code>N = 7</code>. Note that for large N
-							the image recovers the original appearance but it results rotated
-							of 180 degrees. At that point, any new iteration moves portions of
+							the image recovers the original appearance, but it is rotated
+							by 180 degrees. At that point, any new iteration moves portions of
 							the area smaller than pixels.
 						</figcaption>
 					</figure>
@@ -178,7 +178,7 @@ vec2 field (vec2 st) {
 }</code></pre>
 					<p>
 						Eventually, we can use the function <code>field</code> to assign the
-						value at the <code>gl_FragColor</code> variable.
+						value to the <code>gl_FragColor</code> variable.
 					</p>
 					<pre><code>void main() {
   vec3 color = vec3(field(st), 1.);

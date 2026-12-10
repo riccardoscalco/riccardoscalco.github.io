@@ -9,7 +9,7 @@
 		<title>Inspired by the chaos game.</title>
 		<meta
 			name="description"
-			content="Implement a chaos-game like algorithm in GLSL."
+			content="Implement a chaos-game-like algorithm in GLSL."
 		/>
 		<meta
 			name="keywords"
@@ -31,7 +31,7 @@
 		<meta property="article:section" content="Generative Art" />
 		<meta
 			property="og:description"
-			content="Implement a chaos-game like algorithm in GLSL."
+			content="Implement a chaos-game-like algorithm in GLSL."
 		/>
 		<meta property="og:image" content="https://riccardoscalco.it/blog/inspired-by-the-chaos-game/images/featured.png" />
 		<meta property="og:url" content="https://riccardoscalco.it/blog/inspired-by-the-chaos-game/" />
@@ -57,7 +57,7 @@
 					Inspired by the chaos game
 				</h1>
 				<section>
-					<h2>Looking for the chaos</h2>
+					<h2>Looking for chaos</h2>
 					<p>
 						Reading about chaos theory and fractals, I discovered a family of
 						algorithms known as <strong>chaos game</strong>.
@@ -67,17 +67,17 @@
 							refers to a method of creating fractals, using a polygon and a
 							point selected at random inside it.</small
 						>
-						The chaos game is an iterative algorithm, it draws points in the
-						canvas iteratively, therefore GLSL is not the appropriate language
-						for this kind of artwork, the canvas APIs would be a more natural
-						choice. Nevertheless, I want to practice with GLSL and so I went on
+						The chaos game is an iterative algorithm: it draws points on the
+						canvas iteratively. Therefore, GLSL is not the appropriate language
+						for this kind of artwork, and the canvas APIs would be a more natural
+						choice. Nevertheless, I wanted to practice GLSL, so I went ahead
 						with it.
 					</p>
 				</section>
 				<section>
 					<h2>A GLSL algorithm inspired by the chaos game</h2>
 					<p>
-						The algorithm I came in, strictly speaking, is not the chaos game.
+						The algorithm I came up with, strictly speaking, is not the chaos game.
 						As with the chaos game, it starts with a polygon <code>V</code>,
 						defined as a list of <code>vec2</code> points in the set
 						<code>S = [0, 1] x [0, 1]</code>, and a further point
@@ -152,8 +152,8 @@
 				<section>
 					<h2>Find the polygon vertex nearest to a given point</h2>
 					<p>
-						The algorithm iterates a couple of steps for a fixed and predefined
-						amount of times.
+						The algorithm iterates a couple of steps a fixed, predefined
+						number of times.
 					</p>
 					<p>
 						The first step finds the nearest vertex <code>v</code> in
@@ -190,7 +190,7 @@
 						<figcaption>
 							<h3>Listing 1.</h3>
 							<p>
-								Function <code>nearest</code> calculate the nearest vertex to
+								Function <code>nearest</code> calculates the nearest vertex to
 								the point <code>p</code> given as argument. Using the variable
 								<code>k</code>, the <code>for</code> loop
 								<em>implicitly</em> defines the list of vertices. In the
@@ -203,15 +203,15 @@
 				<section>
 					<h2>Calculate the initial point of the next iteration</h2>
 					<p>
-						The second step takes inspiration from the chaos game, the idea is
+						The second step takes inspiration from the chaos game: the idea is
 						to define the <em>new initial point</em>
 						<code>p<sub>1</sub></code> given the current initial point
 						<code>p</code> and its nearest vertex <code>v</code>.
 					</p>
 					<p>
 						I calculated the symmetric point of <code>v</code> with respect to
-						<code>p</code>, <a href="#listing2">listing 2</a> shows the actual
-						calculation. Anyway, this is just one of many solutions and it could
+						<code>p</code>; <a href="#listing2">listing 2</a> shows the actual
+						calculation. However, this is just one of many solutions and it could
 						be interesting to explore alternative functions.
 						<small>
 							Note that the new initial point is not guaranteed to fall in
@@ -251,7 +251,7 @@
 }</code></pre>
 				</section>
 				<section>
-					<h2>Assign pixels colours in the fragment shader</h2>
+					<h2>Assign pixel colours in the fragment shader</h2>
 					<p>
 						It is time to assign the colour to the pixel at position
 						<code>p</code>. Given <code>p<sub>M</sub></code
@@ -292,7 +292,7 @@ void main() {
 				<section>
 					<h2>Further explorations</h2>
 					<p>
-						The algorithm is open to further explorations, you can easily modify
+						The algorithm is open to further exploration: you can easily modify
 						the polygon vertices <code>V</code> and the number of iterations
 						<code>M</code> to see how the resulting artwork is affected.
 					</p>

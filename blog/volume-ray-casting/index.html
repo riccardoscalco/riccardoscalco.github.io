@@ -63,11 +63,11 @@
 				<section>
 					<h2>Three different functions for three different jobs</h2>
 					<p>
-						In this blog post, I revisit the code for the implementation of a 3D scene of a cube with the only use of fragment shaders.
+						In this blog post, I revisit the code for the implementation of a 3D scene of a cube using only fragment shaders.
 						<small>Please <a class="external" href="https://github.com/riccardoscalco/riccardoscalco.github.io/issues">open an issue</a> to leave comments or questions about this post.</small>
 					</p>
 					<p>
-						I am going to use the volume ray casting procedure &ndash; also known as volume ray marching &ndash; to visualize the 3D scene. With the purpose to fully understand the implementation details, here I am going to recognize and possibly separate the different steps involved in the procedure.
+						I am going to use the volume ray casting procedure &ndash; also known as volume ray marching &ndash; to visualize the 3D scene. To fully understand the implementation details, here I am going to identify and possibly separate the different steps involved in the procedure.
 						<small>
 							Have a look at <a class="external" href="https://www.youtube.com/watch?v=Cfe5UQ-1L9Q">this nice video tutorial</a> from Inigo Quilez.
 						</small>
@@ -92,7 +92,7 @@
 				<section>
 					<h2>The projection function</h2>
 					<p>
-						The projection function takes in input the two-dimensional fragment coordinate and returns a three-dimensional unit vector. The unit vector describes the direction of observation from the camera. The function is bijective, i.e. it establishes a one to one relation between the <code>vec2</code> in input and the <code>vec3</code> in output.
+						The projection function takes as input the two-dimensional fragment coordinate and returns a three-dimensional unit vector. The unit vector describes the direction of observation from the camera. The function is bijective, i.e. it establishes a one-to-one relation between the input <code>vec2</code> and the output <code>vec3</code>.
 					</p>
 					<figure id="listing1">
 						<pre><code>vec3 projection (vec2 p) {
@@ -118,7 +118,7 @@
 						<figcaption>
 							<h3>Figure 1.</h3>
 							<p>Geometric interpretation of the projection function. The projection function returns the unit vector $\vec{p}/|\vec{p}|$, with $\vec{p} = (x, y, F)$, where $x$ and $y$ are the fragment coordinates.</p>
-							<p>The figure shows only axes $y$ and $z$, the $x$-axis goes inside the screen and it has the same role as the $y$-axis.</p>
+							<p>The figure shows only axes $y$ and $z$, the $x$-axis goes into the screen and it has the same role as the $y$-axis.</p>
 						</figcaption>
 					</figure>
 				</section>
@@ -152,7 +152,7 @@
 }</code></pre>
 						<figcaption>
 							<h3>Listing 2.</h3>
-							<p>Function <code>rayCast</code> takes in input the ray origin and the ray direction and returns the distance between the ray origin and the intercepted point at the surface.</p>
+							<p>Function <code>rayCast</code> takes as input the ray origin and the ray direction and returns the distance between the ray origin and the intercepted point at the surface.</p>
 							<p>Function <code>d</code> is the signed distance function and it will be discussed in the next section.</p>
 							<p>Condition <code>h < 0.001</code> means that the approximated distance differs from the correct one by less than $0.001$.</p>
 							<p>Condition <code>h > 20</code> means that objects farther than $20$ units are not visible.</p>
@@ -172,7 +172,7 @@
 				<section>
 					<h2>The signed distance function</h2>
 					<p>
-						In the previous section, we assumed to have the signed distance function <code>d</code> called inside the ray casting procedure. This section will introduce the function.
+						In the previous section, we assumed that the signed distance function <code>d</code> was available and called inside the ray casting procedure. This section will introduce the function.
 						<small>The signed distance function is the most interesting part of our algorithm because it describes the 3D scene and, consequently, changes from scene to scene.</small>
 					</p>
 					<p>
@@ -188,7 +188,7 @@
 						</figcaption>
 					</figure>
 					<p>
-						Similarly, it is possible to define the signed distance function of a box centred at the origin and oriented with its sides parallel with the coordinate axis. For the derivation, have a look at <a class="external" href="https://youtu.be/62-pRVZuS5c">this video</a> from Inigo Quilez.
+						Similarly, it is possible to define the signed distance function of a box centred at the origin and oriented with its sides parallel to the coordinate axes. For the derivation, have a look at <a class="external" href="https://youtu.be/62-pRVZuS5c">this video</a> from Inigo Quilez.
 					</p>
 					<figure>
 						<pre><code>float cubeSDF (vec3 q) {
@@ -206,7 +206,7 @@
 						\vec{n}(\vec{q}) = \frac{\nabla d(\vec{q})}{|\nabla d(\vec{q})|}
 						$$
 					</p>
-					<p>The numerical implementation of the normal vector is presented in <a href="#listing5">Listing 3</a>, it makes use of the <a class="external" href="https://en.wikipedia.org/wiki/Symmetric_derivative">symmetric derivative</a> numerical method.</p>
+					<p>The numerical implementation of the normal vector is presented in <a href="#listing5">Listing 3</a>; it makes use of the <a class="external" href="https://en.wikipedia.org/wiki/Symmetric_derivative">symmetric derivative</a> numerical method.</p>
 					<figure id="listing5">
 						<pre><code>vec3 normal (vec3 q) {
   vec2 e = vec2(0.0001, 0.);
@@ -265,13 +265,13 @@
 						<figcaption>
 							<h3>Listing 6.</h3>
 							<p>
-								The <code>main</code> function produces a 3D cube with faces coloured according to their normal vector. In order to better visualize the cube, in the image below the cube has been slightly rotated by means of the <a class="external" href="https://en.wikipedia.org/wiki/Rodrigues%27_rotation_formula">Rodrigues' rotation formula</a>.
+								The <code>main</code> function produces a 3D cube with faces coloured according to their normal vector. In order to better visualize the cube, in the image below the cube has been slightly rotated by means of <a class="external" href="https://en.wikipedia.org/wiki/Rodrigues%27_rotation_formula">Rodrigues' rotation formula</a>.
 								<img alt="3D cube created with a fragment shader" src="images/image.png" />
 							</p>
 							<p>Please have a look at the following <a class="external" href="https://www.npmjs.com/package/glsl-rodrigues-rotation">npm module</a> to apply the cube rotation in the <code>main</code> function.</p>
 						</figcaption>
 					</figure>
-					<p>Please suggest improvements and corrections opening an issue on the website <a href="https://github.com/riccardoscalco/riccardoscalco.github.io/issues">repository</a>, thanks.</p>
+					<p>Please suggest improvements and corrections by opening an issue on the website <a href="https://github.com/riccardoscalco/riccardoscalco.github.io/issues">repository</a>, thanks.</p>
 				</section>
 			</article>
 		</main>

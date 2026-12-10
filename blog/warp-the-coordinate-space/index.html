@@ -55,7 +55,7 @@
 					Warp the coordinate space
 				</h1>
 				<section>
-					<h2>A bit of theory about the OpenGL graphic pipeline</h2>
+					<h2>A bit of theory about the OpenGL graphics pipeline</h2>
 					<p>
 						In the OpenGL graphics pipeline, the <b>fragment processor</b> is
 						the programmable unit that operates on fragment values. Shaders that
@@ -63,7 +63,7 @@
 						<b>fragment shaders</b>.
 						<small>
 							Refer to the book <em>OpenGL Shading Language</em> by R.J. Rost
-							and B. Licea-Jane for a deep understanding of the OpenGL graphics
+							and B. Licea-Jane for an in-depth understanding of the OpenGL graphics
 							pipeline.
 						</small>
 					</p>
@@ -93,7 +93,7 @@
 						<code>vec4 gl_FragColor</code> variable, which assigns the RGB
 						colour to the fragment.
 						<small>
-							There is a notebook of this exercise, have look at
+							There is a notebook of this exercise, have a look at
 							<a
 								href="https://observablehq.com/@riccardoscalco/warp-glsl-coordinate-space"
 								>https://observablehq.com/@riccardoscalco/warp-glsl-coordinate-space</a
@@ -102,7 +102,7 @@
 					</p>
 					<p>
 						A fragment shader cannot change the fragment position
-						<code>gl_FragCoord</code>, its task is to define the
+						<code>gl_FragCoord</code>; its task is to define the
 						<code>gl_FragColor</code> variable as a function of
 						<code>gl_FragCoord</code>.
 					</p>
@@ -132,7 +132,7 @@
 						<code>smoothSquare</code> function, which produces a smooth square
 						function along a given direction, with peaks nearly
 						<code>2 * delta</code> wide. The <code>lattice</code> function is
-						defined as the sum of two <code>smoothSquare</code> drawn at two
+						defined as the sum of two <code>smoothSquare</code> drawn along two
 						perpendicular directions: <code>p.x</code> and <code>p.y</code>.
 					</p>
 					<a id="listing1"></a>
@@ -152,7 +152,7 @@ float lattice (vec2 p) {
 						<figcaption>
 							<h3>Listing 1.</h3>
 							<p>
-								Function <code>lattice</code> draws a lattice on the space.
+								Function <code>lattice</code> draws a lattice in the space.
 								<img src="images/lattice.png" alt="Regular lattice." /> Note
 								that the number of cells per unit of area can be increased with
 								a scaling of the space coordinates, for example with
@@ -172,7 +172,7 @@ float lattice (vec2 p) {
 					<p>
 						Function <code>translateAndScale</code> in
 						<a href="#listing2">listing 2</a> scales the vector
-						<code>p</code> of a factor <code>s</code> and translates
+						<code>p</code> by a factor <code>s</code> and translates
 						<code>p</code> so that the point <code>p = vec2(0., 0.)</code> would
 						be at the centre of the canvas.
 					</p>
@@ -189,7 +189,7 @@ float lattice (vec2 p) {
 					<p>
 						Function <code>rotate2D</code> in
 						<a href="#listing3">listing 3</a> implements a two-dimensional
-						rotation of an angle <code>alpha</code>.
+						rotation by an angle <code>alpha</code>.
 					</p>
 					<p>
 						Function <code>warp</code> applies the rotation to the point
@@ -216,7 +216,7 @@ vec2 warp (vec2 p) {
 							<h3>Listing 3.</h3>
 							<p>
 								Function <code>warp</code> rotates the two-dimensional vector
-								<code>p</code> of a variable angle.
+								<code>p</code> by a variable angle.
 								<img src="images/warp.png" alt="Regular lattice." /> The angle
 								<code>alpha</code> is a function of the distance between the
 								canvas centre and the vector <code>p</code>.
@@ -227,7 +227,7 @@ vec2 warp (vec2 p) {
 				<section>
 					<h2>Distort the lattice with function composition</h2>
 					<p>
-						Eventually, we make use of function composition to warp the lattice
+						Finally, we make use of function composition to warp the lattice
 						drawn in <a href="#listing1">listing 1</a>. The function
 						<code>lattice(warp(p))</code> results from the composition of
 						functions <code>warp</code> and <code>lattice</code>.
