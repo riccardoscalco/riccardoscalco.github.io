@@ -60,9 +60,11 @@ figcaption {
 .descriptor {
 	flex: 0 0 auto;
 	width: 130px;
+	font-family: "EB Garamond Small Caps", Palatino, serif;
 	font-size: 16px;
 	line-height: 24px;
-	font-weight: 600;
+	font-weight: 400;
+	text-transform: lowercase;
 	padding-top: 2px;
 }
 
