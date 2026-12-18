@@ -412,11 +412,10 @@ figcaption {
 }
 
 .tags li {
-	/* Courier Prime sits high in its line box: shift 1px down to centre caps */
-	padding: 2px 6px 0;
+	padding: 1px 6px;
 	border-radius: 2px;
 	background-color: var(--light-gray, #eee);
-	font-family: "Courier Prime", Courier, monospace;
+	font-family: "Geist Mono", monospace;
 	font-size: 14px;
 	line-height: 22px;
 }

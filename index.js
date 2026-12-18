@@ -40,8 +40,8 @@ function loadFonts () {
 		weight: '400'
 	})
 	loadFont({
-		name: 'Courier Prime',
-		url: '/fonts/courier-prime-v1-latin-regular.woff2',
+		name: 'Geist Mono',
+		url: '/assets/fonts/Geist_Mono/GeistMono-Regular.ttf',
 		style: 'normal',
 		weight: '400'
 	})

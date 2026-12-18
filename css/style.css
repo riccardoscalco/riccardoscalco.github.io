@@ -35,12 +35,10 @@
 }
 
 @font-face {
-	font-family: "Courier Prime";
+	font-family: "Geist Mono";
 	font-style: normal;
 	font-weight: 400;
-	src:
-		url("../fonts/courier-prime-v1-latin-regular.woff2") format("woff2"),
-		url("../fonts/courier-prime-v1-latin-regular.woff") format("woff");
+	src: url("../assets/fonts/Geist_Mono/GeistMono-Regular.ttf") format("truetype");
 }
 
 :root {
@@ -376,7 +374,7 @@ section article > p {
 	opacity: 0.8;
 	margin: 0;
 	padding: 0 0 5px 0;
-	font-family: "Courier Prime", Courier, monospace;
+	font-family: "Geist Mono", monospace;
 	font-size: 14px;
 	line-height: 24px;
 }
@@ -560,7 +558,7 @@ code {
 	background-color: var(--code, #eee);
 	padding: 3px 6px;
 	border-radius: 2px;
-	font-family: "Courier Prime", "Courier", monospace;
+	font-family: "Geist Mono", monospace;
 	font-weight: 400;
 	font-style: normal;
 }
