@@ -135,6 +135,10 @@ header blockquote {
 	max-width: unset;
 }
 
+main > header > blockquote {
+	margin: 20px 0;
+}
+
 /* end blockquote */
 
 /* footer */
@@ -365,7 +369,8 @@ main > header > p {
 }
 
 @media screen and (min-width: 1120px) {
-	main > header > p {
+	main > header > p,
+	main > header > blockquote {
 		max-width: 795px;
 	}
 }

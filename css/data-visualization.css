@@ -14,8 +14,11 @@ article p {
 main > section > article {
 	margin: 0;
 	padding: 50px 0 50px 0;
-	border-bottom: 1px dashed black;
-	border-bottom: 1px dashed var(--black);
+	border-bottom: 1px solid var(--light-gray, #eee);
+}
+
+main > section > article:first-child {
+	border-top: 1px solid var(--light-gray, #eee);
 }
 
 div.grid:not(:last-child) {
