@@ -81,6 +81,11 @@ figcaption {
 	}
 }
 
+.descriptor.sketches-label {
+	display: block;
+	width: auto;
+}
+
 .with-border {
 	border: 1px solid #ddd;
 	border: 1px solid var(--gray, #ddd);
