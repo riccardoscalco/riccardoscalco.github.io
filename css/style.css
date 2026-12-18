@@ -553,6 +553,21 @@ body > header > a:last-child:hover {
 	background-color: var(--light-gray);
 }
 
+a.button {
+	background-color: var(--light-gray);
+	padding: 4px 9px;
+	border-radius: 999px;
+	font-family: "Geist Mono", monospace;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 14px;
+}
+
+a.button:hover {
+	text-decoration: none;
+	color: black;
+}
+
 /* end a */
 
 /* code */
@@ -675,16 +690,18 @@ section > h2 {
 	margin: 20px auto;
 	right: 0;
 	float: none;
-	padding: 0;
+	padding: 0 0 10px;
 	font-size: 16px;
 	line-height: 18px;
+	border-bottom: 1px solid var(--light-gray);
 }
 
 section > header > h2 {
 	margin: 0;
-	padding: 0;
+	padding: 0 0 10px;
 	font-size: 16px;
 	line-height: 18px;
+	border-bottom: 1px solid var(--light-gray);
 }
 
 @media (min-width: 975px) {
