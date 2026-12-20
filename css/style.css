@@ -225,6 +225,27 @@ article > h1 {
 	margin: 0 auto 25px auto;
 }
 
+main > header > h1 {
+	font-family: "EB Garamond Small Caps", Palatino, serif;
+	font-weight: 400;
+	text-transform: lowercase;
+	font-size: 40px;
+	line-height: 45px;
+	padding: 0;
+	margin: 0 0 30px 0;
+}
+
+/* visually hidden: the home and bio pages have no visible title */
+main > h1 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /* end h1 */
 
 /* strong */
@@ -696,13 +717,6 @@ section > header > h2 {
 		top: 5px;
 		left: 0;
 	}
-}
-
-main > header > h2 {
-	font-size: 40px;
-	line-height: 45px;
-	padding: 0;
-	margin: 0 0 30px 0;
 }
 
 /* end h2 */
