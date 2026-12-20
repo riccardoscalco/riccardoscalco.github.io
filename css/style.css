@@ -452,26 +452,12 @@ body > footer > ul {
 
 body > header > ul {
 	grid-area: right;
-	width: 100%;
+	justify-self: end;
 	list-style: none;
 	margin: 0;
-	padding: 10px 0 5px 0;
-	display: none;
+	padding: 0;
+	display: flex;
 	flex-direction: row;
-	justify-content: flex-start;
-	min-width: 130px;
-}
-
-@media screen and (min-width: 460px) {
-	body > header > ul {
-		display: flex;
-	}
-}
-
-@media screen and (min-width: 760px) {
-	body > header > ul {
-		justify-content: flex-end;
-	}
 }
 
 body > header > nav > ul {
@@ -526,8 +512,8 @@ body > header > a:first-child {
 	grid-area: left;
 }
 
-body > header > a:last-child {
-	justify-self: end;
+body > header > ul > li > a,
+body > footer > ul > li > a {
 	width: 40px;
 	height: 40px;
 	border-radius: 20px;
@@ -536,20 +522,18 @@ body > header > a:last-child {
 	justify-content: center;
 }
 
-body > header > a:last-child::after {
-	background-image: url("/assets/github-pr.svg");
-	background-size: 16px 16px;
-	display: inline-block;
-	width: 16px;
-	height: 16px;
-	content: "";
+@media screen and (max-width: 459px) {
+	body > header > ul > li > a {
+		width: 30px;
+	}
 }
 
 body > header > nav > ul > li:first-child > a {
 	padding-left: 0;
 }
 
-body > header > a:last-child:hover {
+body > header > ul > li > a:hover,
+body > footer > ul > li > a:hover {
 	background-color: var(--light-gray);
 }
 
@@ -793,19 +777,14 @@ body > footer > p:first-child > span::after {
 
 /* li */
 
-body > header > ul > li,
+/* below 760px, align the 16px icon, centered in its 40px link, with the text */
 body > footer > ul > li {
-	margin-left: 15px;
+	margin-left: -12px;
 }
 
 body > header > nav > ul > li {
 	white-space: nowrap;
 	overflow: hidden;
-}
-
-body > header > ul > li:first-child,
-body > footer > ul > li:first-child {
-	margin-left: 0;
 }
 
 body > header > nav > ul > li:last-child {
@@ -836,16 +815,17 @@ body > header {
 	position: relative;
 	display: grid;
 	grid-template-rows: auto;
-	grid-template-columns: 30px auto 0;
+	grid-template-columns: 30px 1fr auto;
 	grid-template-areas: "left center right";
 	justify-items: start;
 	align-items: center;
-	grid-column-gap: 20px;
+	grid-column-gap: 10px;
 }
 
 @media screen and (min-width: 460px) {
 	body > header {
 		grid-template-columns: 30px auto 130px;
+		grid-column-gap: 20px;
 		padding: 0 25px;
 	}
 }
