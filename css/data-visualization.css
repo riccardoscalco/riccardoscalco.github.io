@@ -129,7 +129,7 @@ figcaption {
 		"q3 q2";
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 	.layout {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto auto auto;
@@ -166,7 +166,7 @@ figcaption {
 		"q4 q2";
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 	.layout-three {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto auto auto;
@@ -211,7 +211,7 @@ figcaption {
 	width: 100%;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 	.layout-big {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto auto auto;
@@ -303,7 +303,7 @@ figcaption {
 		"q4 q5 q2 q2";
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 	.layout-two-small {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto auto auto auto;
@@ -331,7 +331,7 @@ figcaption {
 		"q1 q2";
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 	.layout-one {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto;
