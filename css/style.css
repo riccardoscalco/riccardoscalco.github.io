@@ -210,10 +210,15 @@ body > header > a > picture > img {
 	height: 30px;
 }
 
+main a img {
+	outline: 2px solid transparent;
+	outline-offset: -5px;
+	transition: outline-color 0.2s ease;
+}
+
 main a:hover img,
 main a:focus-visible img {
-	outline: 3px solid var(--black);
-	outline-offset: -3px;
+	outline-color: white;
 }
 
 /* end img */
@@ -579,8 +584,17 @@ a.button:hover {
 	color: black;
 }
 
+main a:has(img) {
+	display: block;
+	border-radius: 2px;
+	outline: 3px solid transparent;
+	outline-offset: -3px;
+	transition: outline-color 0.2s ease;
+}
+
+main a:has(img):hover,
 main a:has(img):focus-visible {
-	outline: none;
+	outline-color: var(--black);
 }
 
 /* end a */
