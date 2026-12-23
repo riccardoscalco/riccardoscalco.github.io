@@ -210,6 +210,12 @@ body > header > a > picture > img {
 	height: 30px;
 }
 
+main a:hover img,
+main a:focus-visible img {
+	outline: 3px solid var(--black);
+	outline-offset: -3px;
+}
+
 /* end img */
 
 /* h1 */
@@ -571,6 +577,10 @@ a.button {
 a.button:hover {
 	text-decoration: none;
 	color: black;
+}
+
+main a:has(img):focus-visible {
+	outline: none;
 }
 
 /* end a */
